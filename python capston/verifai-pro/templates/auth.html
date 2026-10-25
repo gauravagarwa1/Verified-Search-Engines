@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>{{ "Create account" if mode == "register" else "Log in" }} — VerifAI</title>
+  <meta name="description" content="Log in to your VerifAI source search account.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand auth-brand" href="{{ url_for('login') }}"><span class="brand-mark">V</span><span>Verif<span class="brand-ai">AI</span><small>PUBLIC SOURCE INTELLIGENCE</small></span></a>
+    <div class="auth-eyebrow">YOUR PERSONAL WORKSPACE</div>
+    <h1>{{ "Create your account" if mode == "register" else "Welcome back" }}</h1>
+    <p class="auth-copy">{{ "Save sources and search history to your account." if mode == "register" else "Log in to continue to your source search workspace." }}</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="auth-message {{ category }}" role="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form class="auth-form" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      {% if mode == "register" %}
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required value="{{ request.form.get('name', '') }}">
+      {% endif %}
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required value="{{ request.form.get('email', '') }}">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" minlength="8" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" required>
+      {% if mode == "register" %}<small class="auth-hint">Use at least 8 characters.</small>{% endif %}
+      <button class="auth-submit" type="submit">{{ "Create account" if mode == "register" else "Log in" }} <span>→</span></button>
+    </form>
+    <p class="auth-switch">
+      {% if mode == "register" %}
+        Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+      {% else %}
+        New to VerifAI? <a href="{{ url_for('register') }}">Create an account</a>
+      {% endif %}
+    </p>
+    <p class="auth-privacy">Your password is stored as a secure hash. Your saved sources and recent searches are linked to your account.</p>
+  </main>
+</body>
+</html>

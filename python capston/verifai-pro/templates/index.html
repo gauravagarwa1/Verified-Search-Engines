@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>VerifAI — Government Source Search</title>
+  <meta name="description" content="Search a curated directory of official Indian and international government websites.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">V</span><span>Verif<span class="brand-ai">AI</span><small>PUBLIC SOURCE INTELLIGENCE</small></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <button class="side-link active" data-view="search"><span class="side-icon">⌕</span> Source search</button>
+      <button class="side-link" data-view="saved"><span class="side-icon">☆</span> Saved sources <span class="side-count" id="savedCount">0</span></button>
+      <button class="side-link" data-view="history"><span class="side-icon">◷</span> Search history</button>
+      <div class="sidebar-label space-top">EXPLORE BY REGION</div>
+      <button class="region-link" data-region="India"><span class="flag">🇮🇳</span> India <span class="region-num">21</span></button>
+      <button class="region-link" data-region="United States"><span class="flag">🇺🇸</span> United States</button>
+      <button class="region-link" data-region="United Kingdom"><span class="flag">🇬🇧</span> United Kingdom</button>
+      <button class="region-link" data-region="Canada"><span class="flag">🇨🇦</span> Canada</button>
+      <button class="region-link" data-region="Australia"><span class="flag">🇦🇺</span> Australia</button>
+      <div class="sidebar-bottom">
+        <div class="shield-icon">✓</div>
+        <strong>Source-first search</strong>
+        <p>Results come from a curated directory, not the open web.</p>
+        <span class="version">STUDENT PROJECT · V1.5</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumbTitle">Source search</strong></div>
+        <div class="top-actions"><span class="status-dot"></span><span>{{ user.name }}</span><div class="avatar">{{ user.name[:2]|upper }}</div><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="logout-btn" type="submit">Log out</button></form></div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-eyebrow"><span class="eyebrow-line"></span> THE PUBLIC KNOWLEDGE INDEX</div>
+        <h1>Find the source.<br><span>Trust the origin.</span></h1>
+        <p class="hero-copy">A focused search experience for official government portals, public data and institutional information.</p>
+        <div class="search-panel">
+          <div class="search-input-wrap"><span class="search-symbol">⌕</span><input id="searchInput" type="search" placeholder="Search a service, topic, department or country..." autocomplete="off"><kbd>↵</kbd></div>
+          <button id="searchBtn" class="search-btn">Search sources <span>→</span></button>
+          <div class="search-hint"><span class="hint-lock">✓</span> Curated official portals <i></i> Direct website links <i></i> No general-web results</div>
+        </div>
+        <div class="quick-search"><span>Try a search</span>{% for item in featured %}<button class="chip" data-query="{{ item.query }}" data-category="{{ item.category }}" title="Search {{ item.category }}"><span class="chip-label">{{ item.label }}</span><small>{{ item.category }}</small><span class="chip-arrow">↗</span></button>{% endfor %}</div>
+      </section>
+
+      <section class="metrics" id="metrics">
+        <div class="metric-card"><div class="metric-top"><span>DIRECTORY SOURCES</span><span class="metric-icon purple">↗</span></div><strong>{{ stats.sources }}</strong><small>Curated portal entries</small></div>
+        <div class="metric-card"><div class="metric-top"><span>COUNTRIES / REGIONS</span><span class="metric-icon blue">◎</span></div><strong>{{ stats.countries }}</strong><small>Government jurisdictions</small></div>
+        <div class="metric-card"><div class="metric-top"><span>INDIA SOURCES</span><span class="metric-icon saffron">✦</span></div><strong>{{ stats.india_sources }}</strong><small>Central and state portals</small></div>
+        <div class="metric-card"><div class="metric-top"><span>TOPIC CATEGORIES</span><span class="metric-icon green">▦</span></div><strong>{{ stats.categories }}</strong><small>Browse by public need</small></div>
+      </section>
+
+      <section class="content-grid">
+        <div class="results-column">
+          <div class="section-heading"><div><div class="section-kicker">DISCOVER</div><h2 id="resultsHeading">Popular official sources</h2><p id="resultsSub">Start with a topic or explore frequently used portals.</p></div><div class="result-count" id="resultCount">{{ stats.sources }} sources in directory</div></div>
+          <div class="filters">
+            <label class="filter-field"><span>COUNTRY / REGION</span><select id="countryFilter">{% for c in countries %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></label>
+            <label class="filter-field"><span>CATEGORY</span><select id="categoryFilter">{% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></label>
+            <label class="filter-field sort-field"><span>SORT BY</span><select id="sortFilter"><option value="relevance">Relevance</option><option value="title">Name A–Z</option><option value="country">Country</option></select></label>
+            <button id="clearFilters" class="clear-btn">Reset</button>
+          </div>
+          <div id="resultList" class="result-list" aria-live="polite" aria-busy="false"></div>
+          <div id="emptyState" class="empty-state hidden"><div class="empty-icon">⌕</div><h3>No matching portal found</h3><p>Try a broader keyword, choose “All” filters, or search a different topic.</p><button id="resetSearch" class="outline-btn">Reset search</button></div>
+          <div class="directory-note"><span>ⓘ</span><p><strong>Directory note:</strong> VerifAI searches its curated list of portals, not every page on the internet. Check the displayed domain before sharing important information.</p></div>
+        </div>
+
+        <aside class="right-column">
+          <div class="side-card featured-card"><div class="card-heading"><span class="card-heading-icon">✧</span><div><h3>Essential portals</h3><p>Useful starting points</p></div></div>
+            <button class="essential" data-query="Aadhaar" data-category="Identity & Citizen Services"><span class="essential-logo uidai">ID</span><span><strong>Aadhaar / UIDAI</strong><small>Identity services · India</small></span><span class="arrow">↗</span></button>
+            <button class="essential" data-query="scholarship" data-category="Education & Research"><span class="essential-logo education">ED</span><span><strong>Scholarship Portal</strong><small>Education · India</small></span><span class="arrow">↗</span></button>
+            <button class="essential" data-query="data statistics" data-category="Data & Statistics"><span class="essential-logo data">DB</span><span><strong>Open Government Data</strong><small>Datasets · India</small></span><span class="arrow">↗</span></button>
+            <button class="essential" data-query="USA government" data-category="Citizen Services" data-country="United States"><span class="essential-logo usa">US</span><span><strong>USA.gov</strong><small>Public services · USA</small></span><span class="arrow">↗</span></button>
+          </div>
+          <div class="side-card activity-card"><div class="card-heading"><span class="card-heading-icon lavender">◷</span><div><h3>Your activity</h3><p>Saved to your account</p></div></div><div class="activity-stat"><span>Recent searches</span><strong id="historyCount">0</strong></div><div id="recentList" class="recent-list"><p class="muted">Your searches will appear here.</p></div><button class="text-button" data-view="history">View search history <span>→</span></button></div>
+          <div class="integrity-card"><div class="integrity-symbol">✓</div><div><strong>Origin matters.</strong><p>Always check the domain and publisher. A badge in this demo identifies a curated directory entry; it is not a guarantee that every claim is true.</p></div></div>
+        </aside>
+      </section>
+      <footer><span>VERIFAI © 2026</span><span>Designed for clear, source-first discovery</span><span>Built with Flask · HTML · CSS · JavaScript</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
