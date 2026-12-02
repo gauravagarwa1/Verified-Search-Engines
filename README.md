@@ -104,9 +104,21 @@ Each record in `data.py` contains fields such as title, description, URL, domain
 
 The “Curated official portal” label is based on a manually maintained directory and a domain allow-list/suffix check. It is **not** proof that every page or every claim on a linked website is correct. Users should verify important information directly with the relevant institution.
 
-## Screenshots and demo
+## Browser screenshots
 
-There are no screenshot assets or verified public demo URL committed in this repository at present. Add real application captures under `docs/screenshots/` and link them here when available; do not use sample or unrelated screenshots as product evidence.
+These Chromium captures were produced from the Flask app and its actual templates. The search screens use a temporary CI account and the repository's curated source catalogue.
+
+**Login**
+
+![VerifAI login](docs/screenshots/01-verifai-login.png)
+
+**Source search workspace**
+
+![VerifAI source search workspace](docs/screenshots/02-verifai-source-search.png)
+
+**Search results**
+
+![VerifAI search results](docs/screenshots/03-verifai-search-results.png)
 
 ## Limitations
 
