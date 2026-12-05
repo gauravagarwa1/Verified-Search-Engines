@@ -1,50 +1,117 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token }}">
   <title>{{ "Create account" if mode == "register" else "Log in" }} — VerifAI</title>
-  <meta name="description" content="Log in to your VerifAI source search account.">
+  <meta name="description" content="Access your VerifAI verified knowledge discovery workspace.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
 </head>
 <body class="auth-page">
-  <main class="auth-card">
-    <a class="brand auth-brand" href="{{ url_for('login') }}"><span class="brand-mark">V</span><span>Verif<span class="brand-ai">AI</span><small>PUBLIC SOURCE INTELLIGENCE</small></span></a>
-    <div class="auth-eyebrow">YOUR PERSONAL WORKSPACE</div>
-    <h1>{{ "Create your account" if mode == "register" else "Welcome back" }}</h1>
-    <p class="auth-copy">{{ "Save sources and search history to your account." if mode == "register" else "Log in to continue to your source search workspace." }}</p>
-    {% with messages = get_flashed_messages(with_categories=true) %}
-      {% if messages %}
-        {% for category, message in messages %}
-          <div class="auth-message {{ category }}" role="alert">{{ message }}</div>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
-    <form class="auth-form" method="post">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-      {% if mode == "register" %}
-        <label for="name">Name</label>
-        <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required value="{{ request.form.get('name', '') }}">
-      {% endif %}
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required value="{{ request.form.get('email', '') }}">
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" minlength="8" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" required>
-      {% if mode == "register" %}<small class="auth-hint">Use at least 8 characters.</small>{% endif %}
-      <button class="auth-submit" type="submit">{{ "Create account" if mode == "register" else "Log in" }} <span>→</span></button>
-    </form>
-    <p class="auth-switch">
-      {% if mode == "register" %}
-        Already have an account? <a href="{{ url_for('login') }}">Log in</a>
-      {% else %}
-        New to VerifAI? <a href="{{ url_for('register') }}">Create an account</a>
-      {% endif %}
-    </p>
-    <p class="auth-privacy">Your password is stored as a secure hash. Your saved sources and recent searches are linked to your account.</p>
-  </main>
+  <div class="auth-shell">
+    <section class="auth-brand-panel" aria-hidden="true">
+      <div class="brand-row">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="authGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8E73FF"/>
+              <stop offset="55%" stop-color="#7C5CFF"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="34" height="34" rx="10" fill="url(#authGrad)" fill-opacity="0.14" stroke="url(#authGrad)" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="9.5" stroke="url(#authGrad)" stroke-width="1.75" stroke-dasharray="44 12" stroke-linecap="round"/>
+          <path d="M13.5 18.2L16.6 21.3L22.8 14.7" stroke="#F4F5F8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <div class="brand-name">Verif<span>AI</span></div>
+          <div class="brand-sub">TRUTH ENGINE · V2</div>
+        </div>
+      </div>
+
+      <div class="panel-hero">
+        <div class="panel-kicker">SEARCH · VERIFY · DISCOVER</div>
+        <h2>Verified sources.<br>Transparent trust.</h2>
+        <p>Move beyond SEO-driven links. Explore curated official portals ranked by domain provenance, cross-reference corroboration, and an auditable 0–100 Trust Layer Index.</p>
+      </div>
+
+      <div class="panel-pillars">
+        <div class="pillar-item">
+          <span class="pillar-code">01</span>
+          <div>
+            <strong>Trust Layer Index</strong>
+            <small>Deterministic 0–100 provenance scoring</small>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-code">02</span>
+          <div>
+            <strong>Topic Classification</strong>
+            <small>Broad queries mapped into guided knowledge paths</small>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <span class="pillar-code">03</span>
+          <div>
+            <strong>Personal Research Vault</strong>
+            <small>Saved institutional sources and query history</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="auth-card">
+      <a class="mobile-brand" href="{{ url_for('login') }}">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="34" height="34" rx="10" fill="#7C5CFF" fill-opacity="0.16" stroke="#7C5CFF" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="9.5" stroke="#8E73FF" stroke-width="1.75" stroke-dasharray="44 12" stroke-linecap="round"/>
+          <path d="M13.5 18.2L16.6 21.3L22.8 14.7" stroke="#F4F5F8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Verif<em>AI</em></span>
+      </a>
+
+      <div class="auth-eyebrow">{{ "NEW WORKSPACE" if mode == "register" else "WORKSPACE ACCESS" }}</div>
+      <h1>{{ "Create your account" if mode == "register" else "Welcome back" }}</h1>
+      <p class="auth-copy">{{ "Save verified sources and track your research history." if mode == "register" else "Sign in to open your VerifAI knowledge workspace." }}</p>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="auth-message {{ category }}" role="alert">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <form class="auth-form" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% if mode == "register" %}
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Gaurav Agarwal" required value="{{ request.form.get('name', '') }}">
+        {% endif %}
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@institution.edu" required value="{{ request.form.get('email', '') }}">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" minlength="8" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" placeholder="••••••••" required>
+        {% if mode == "register" %}<small class="auth-hint">Minimum 8 characters. Stored with cryptographic password hashing.</small>{% endif %}
+        <button class="auth-submit" type="submit">
+          <span>{{ "Create workspace account" if mode == "register" else "Enter VerifAI workspace" }}</span>
+          <span class="arrow">→</span>
+        </button>
+      </form>
+
+      <p class="auth-switch">
+        {% if mode == "register" %}
+          Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
+        {% else %}
+          New to VerifAI? <a href="{{ url_for('register') }}">Create an account</a>
+        {% endif %}
+      </p>
+      <p class="auth-privacy">Passwords are salted and hashed with Werkzeug PBKDF2. Saved portals and search history remain isolated to your account.</p>
+    </main>
+  </div>
 </body>
 </html>
