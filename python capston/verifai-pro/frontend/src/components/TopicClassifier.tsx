@@ -20,7 +20,7 @@ import {
   Fingerprint,
   Vote,
   ArrowRight,
-  Sparkles,
+  Layers,
 } from "lucide-react";
 import type { IntentPath, QueryClassification } from "@/types";
 
@@ -66,31 +66,31 @@ export const TopicClassifier: React.FC<TopicClassifierProps> = ({
 }) => {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
-      className="rounded-2xl bg-surface-1 border border-hairline p-4 sm:p-5"
-      aria-label="Topic classification"
+      transition={{ duration: 0.2 }}
+      className="rounded-2xl bg-surface-1 border border-hairline p-5 sm:p-6"
+      aria-label="Explore by topic"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-accent">
-            <Sparkles className="w-3 h-3" />
-            <span>Topic Classification · Guided Discovery</span>
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent">
+            <Layers className="w-3.5 h-3.5" />
+            <span>Explore by topic</span>
           </div>
-          <h3 className="font-display text-base sm:text-lg font-bold tracking-tight text-ink-primary mt-1">
+          <h3 className="font-display text-lg sm:text-xl font-bold tracking-tight text-ink-primary mt-1">
             {classification.topic_label}
           </h3>
-          <p className="text-xs text-ink-secondary mt-0.5">
+          <p className="text-sm text-ink-secondary mt-0.5">
             {classification.prompt_question}
           </p>
         </div>
-        <span className="self-start sm:self-center font-mono text-[10px] px-2.5 py-1 rounded-full bg-surface-2 border border-hairline text-ink-muted">
-          {classification.paths.length} knowledge paths
+        <span className="self-start sm:self-center text-xs font-medium px-3 py-1 rounded-full bg-surface-2 border border-hairline text-ink-secondary shrink-0">
+          {classification.paths.length} tracks
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
         {classification.paths.map((path, idx) => {
           const isSelected = activeCategory === path.category;
           const badgeStyle = ACCENT_STYLES[path.accent] || ACCENT_STYLES.violet;
@@ -98,32 +98,32 @@ export const TopicClassifier: React.FC<TopicClassifierProps> = ({
             <motion.button
               key={path.id}
               type="button"
-              initial={{ opacity: 0, y: 6 }}
+              initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.04, duration: 0.2 }}
+              transition={{ delay: idx * 0.03, duration: 0.18 }}
               onClick={() => onSelectPath(path)}
-              className={`group text-left rounded-xl p-3.5 border transition-all duration-200 flex flex-col justify-between gap-2.5 ${
+              className={`group text-left rounded-xl p-4 border transition-all duration-150 flex flex-col justify-between gap-3 ${
                 isSelected
-                  ? "bg-accent-soft border-accent/50"
+                  ? "bg-accent-soft border-accent/55"
                   : "bg-surface-2/60 border-hairline hover:bg-surface-2 hover:border-strong"
               }`}
             >
-              <div className="flex items-start justify-between gap-2.5">
-                <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${badgeStyle}`}>
+              <div className="flex items-center justify-between gap-2.5">
+                <div className={`w-9 h-9 rounded-lg border flex items-center justify-center shrink-0 ${badgeStyle}`}>
                   {ICON_MAP[path.icon] || <Compass className="w-4 h-4" />}
                 </div>
-                <span className="font-mono text-[10px] px-2 py-0.5 rounded-md bg-surface-1 border border-hairline text-ink-muted">
+                <span className="text-xs font-medium px-2.5 py-0.5 rounded-md bg-surface-1 border border-hairline text-ink-muted">
                   {path.tag}
                 </span>
               </div>
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-sm font-semibold text-ink-primary group-hover:text-accent transition-colors">
+                  <span className="font-display text-[15px] font-bold text-ink-primary group-hover:text-accent transition-colors">
                     {path.title}
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="w-4 h-4 text-ink-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all shrink-0" />
                 </div>
-                <p className="text-[11px] text-ink-secondary leading-relaxed mt-1 line-clamp-2">
+                <p className="text-[13px] text-ink-secondary leading-relaxed mt-1.5 line-clamp-2">
                   {path.subtitle}
                 </p>
               </div>

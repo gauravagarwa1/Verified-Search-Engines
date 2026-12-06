@@ -16,10 +16,10 @@ export const TrustScoreRing: React.FC<TrustScoreRingProps> = ({
 }) => {
   const dims =
     size === "sm"
-      ? { box: 42, r: 16, stroke: 3, text: "text-[11px]" }
+      ? { box: 46, r: 18, stroke: 3.25, text: "text-[13px]" }
       : size === "lg"
-      ? { box: 84, r: 34, stroke: 5, text: "text-xl" }
-      : { box: 54, r: 21, stroke: 3.5, text: "text-sm" };
+      ? { box: 92, r: 38, stroke: 5.5, text: "text-2xl" }
+      : { box: 60, r: 24, stroke: 4, text: "text-[15px]" };
 
   const circumference = 2 * Math.PI * dims.r;
   const clamped = Math.max(0, Math.min(100, score));
@@ -33,11 +33,11 @@ export const TrustScoreRing: React.FC<TrustScoreRingProps> = ({
       : { stroke: "#F59E0B", text: "text-amber-400", bg: "rgba(245, 158, 11, 0.12)" };
 
   return (
-    <div className="inline-flex items-center gap-2.5">
+    <div className="inline-flex items-center gap-3">
       <div
         className="relative inline-flex items-center justify-center shrink-0"
         style={{ width: dims.box, height: dims.box }}
-        title={`Trust Layer Index: ${clamped}/100`}
+        title={`Trust Score: ${clamped}/100`}
       >
         <svg
           width={dims.box}
@@ -64,7 +64,7 @@ export const TrustScoreRing: React.FC<TrustScoreRingProps> = ({
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: circumference }}
             animate={{ strokeDashoffset: offset }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           />
         </svg>
         <span
@@ -75,11 +75,11 @@ export const TrustScoreRing: React.FC<TrustScoreRingProps> = ({
       </div>
       {showLabel && (
         <div className="flex flex-col">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
-            Trust Index
+          <span className="text-xs font-medium text-ink-muted">
+            Trust Score
           </span>
-          <span className={`text-xs font-medium ${palette.text}`}>
-            {clamped}/100
+          <span className={`text-sm font-semibold ${palette.text}`}>
+            {clamped} / 100
           </span>
         </div>
       )}

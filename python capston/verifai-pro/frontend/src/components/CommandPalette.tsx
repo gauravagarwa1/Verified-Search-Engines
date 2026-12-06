@@ -4,7 +4,7 @@ import {
   Search,
   Compass,
   ShieldCheck,
-  Sparkles,
+  MessageSquareText,
   Bookmark,
   History,
   Settings,
@@ -22,14 +22,14 @@ interface CommandPaletteProps {
 }
 
 const QUICK_NAV: { id: ViewId; label: string; desc: string; icon: React.ReactNode }[] = [
-  { id: "search", label: "Search Home", desc: "Verified source & concept search", icon: <Search className="w-4 h-4" /> },
-  { id: "discover", label: "Guided Discovery", desc: "Curated knowledge rails & journeys", icon: <Compass className="w-4 h-4" /> },
-  { id: "verify", label: "Truth Verification Engine", desc: "5-stage Trust Layer Index audit", icon: <ShieldCheck className="w-4 h-4" /> },
-  { id: "assistant", label: "AI Prompt Assistant", desc: "Refine queries & research questions", icon: <Sparkles className="w-4 h-4" /> },
-  { id: "saved", label: "Saved Research", desc: "Bookmarked institutional portals", icon: <Bookmark className="w-4 h-4" /> },
-  { id: "history", label: "Search History", desc: "Recent account queries", icon: <History className="w-4 h-4" /> },
-  { id: "settings", label: "Profile & Settings", desc: "Theme & account preferences", icon: <Settings className="w-4 h-4" /> },
-  { id: "about", label: "About VerifAI", desc: "Black Hole architecture & scope", icon: <Info className="w-4 h-4" /> },
+  { id: "search", label: "Search Home", desc: "Search verified portals and topics", icon: <Search className="w-4 h-4" /> },
+  { id: "discover", label: "Guided Discovery", desc: "Browse curated topic rails and research journeys", icon: <Compass className="w-4 h-4" /> },
+  { id: "verify", label: "Verification Engine", desc: "Inspect how the 0–100 Trust Score is calculated", icon: <ShieldCheck className="w-4 h-4" /> },
+  { id: "assistant", label: "Research Assistant", desc: "Refine broad queries and compare portals", icon: <MessageSquareText className="w-4 h-4" /> },
+  { id: "saved", label: "Saved Sources", desc: "View bookmarked institutional portals", icon: <Bookmark className="w-4 h-4" /> },
+  { id: "history", label: "Search History", desc: "Re-run recent account queries", icon: <History className="w-4 h-4" /> },
+  { id: "settings", label: "Profile & Settings", desc: "Appearance and account details", icon: <Settings className="w-4 h-4" /> },
+  { id: "about", label: "About VerifAI", desc: "Architecture, scope, and methodology", icon: <Info className="w-4 h-4" /> },
 ];
 
 export const CommandPalette: React.FC<CommandPaletteProps> = ({
@@ -88,22 +88,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   onClose();
                 }
               }}
-              className="flex items-center gap-3 px-4 py-3.5 border-b border-hairline"
+              className="flex items-center gap-3 px-4 py-4 border-b border-hairline"
             >
-              <Search className="w-4 h-4 text-accent shrink-0" />
+              <Search className="w-5 h-5 text-accent shrink-0" />
               <input
                 autoFocus
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Search verified sources or jump to a workspace view…"
-                className="flex-1 bg-transparent text-sm text-ink-primary placeholder:text-ink-muted outline-none"
+                placeholder="Search portals or jump to a section…"
+                className="flex-1 bg-transparent text-[15px] text-ink-primary placeholder:text-ink-muted outline-none"
               />
-              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-2 border border-hairline text-ink-muted">
+              <kbd className="font-mono text-xs px-2 py-0.5 rounded bg-surface-2 border border-hairline text-ink-muted">
                 ESC
               </kbd>
             </form>
 
-            <div className="max-h-[60vh] overflow-y-auto p-2 space-y-3">
+            <div className="max-h-[60vh] overflow-y-auto p-2.5 space-y-3">
               {trimmed && (
                 <button
                   type="button"
@@ -111,19 +111,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     onRunSearch(trimmed);
                     onClose();
                   }}
-                  className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-accent-soft border border-accent/30 text-left text-xs font-medium text-ink-primary hover:bg-accent/20 transition-colors"
+                  className="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-accent-soft border border-accent/30 text-left text-sm font-medium text-ink-primary hover:bg-accent/20 transition-colors"
                 >
-                  <span className="flex items-center gap-2">
-                    <Search className="w-3.5 h-3.5 text-accent" />
+                  <span className="flex items-center gap-2.5">
+                    <Search className="w-4 h-4 text-accent" />
                     Search VerifAI for “{trimmed}”
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-accent" />
+                  <ArrowRight className="w-4 h-4 text-accent" />
                 </button>
               )}
 
               {recentHistory.length > 0 && !trimmed && (
                 <div>
-                  <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                  <div className="px-3 py-1.5 text-xs font-medium text-ink-muted">
                     Recent Searches
                   </div>
                   <div className="space-y-0.5">
@@ -135,13 +135,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                           onRunSearch(q);
                           onClose();
                         }}
-                        className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-ink-secondary hover:text-ink-primary hover:bg-surface-2 transition-colors"
+                        className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-ink-secondary hover:text-ink-primary hover:bg-surface-2 transition-colors"
                       >
-                        <span className="flex items-center gap-2">
-                          <History className="w-3.5 h-3.5 text-ink-muted" />
+                        <span className="flex items-center gap-2.5">
+                          <History className="w-4 h-4 text-ink-muted" />
                           {q}
                         </span>
-                        <span className="text-[10px] font-mono text-ink-muted">Run</span>
+                        <span className="text-xs text-ink-muted">Run</span>
                       </button>
                     ))}
                   </div>
@@ -149,8 +149,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               )}
 
               <div>
-                <div className="px-3 py-1 text-[10px] font-mono uppercase tracking-wider text-ink-muted">
-                  Workspace Navigation
+                <div className="px-3 py-1.5 text-xs font-medium text-ink-muted">
+                  Navigation
                 </div>
                 <div className="space-y-0.5">
                   {filteredNav.map((item) => (
@@ -161,20 +161,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                         onNavigate(item.id);
                         onClose();
                       }}
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-left hover:bg-surface-2 transition-colors group"
+                      className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left hover:bg-surface-2 transition-colors group"
                     >
-                      <div className="flex items-center gap-2.5">
+                      <div className="flex items-center gap-3">
                         <span className="text-ink-muted group-hover:text-accent transition-colors">
                           {item.icon}
                         </span>
                         <div>
-                          <div className="text-xs font-medium text-ink-primary">
+                          <div className="text-sm font-semibold text-ink-primary">
                             {item.label}
                           </div>
-                          <div className="text-[11px] text-ink-muted">{item.desc}</div>
+                          <div className="text-xs text-ink-muted">{item.desc}</div>
                         </div>
                       </div>
-                      <ArrowRight className="w-3.5 h-3.5 text-ink-muted opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <ArrowRight className="w-4 h-4 text-ink-muted opacity-0 group-hover:opacity-100 transition-opacity" />
                     </button>
                   ))}
                 </div>

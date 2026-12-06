@@ -7,9 +7,10 @@ import {
   Globe2,
   Building2,
   ShieldCheck,
-  Sparkles,
   ArrowRight,
   Loader2,
+  Copy,
+  Check,
 } from "lucide-react";
 import { fetchSourceDetail } from "@/lib/api";
 import type { SourceDetailResponse } from "@/types";
@@ -36,6 +37,7 @@ export const SourceDetailSheet: React.FC<SourceDetailSheetProps> = ({
   const [detail, setDetail] = useState<SourceDetailResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [copiedCite, setCopiedCite] = useState(false);
 
   useEffect(() => {
     if (!sourceId) {
@@ -69,6 +71,16 @@ export const SourceDetailSheet: React.FC<SourceDetailSheetProps> = ({
     return () => window.removeEventListener("keydown", onKey);
   }, [sourceId, onClose]);
 
+  const handleCopyCitation = () => {
+    if (!detail) return;
+    const s = detail.source;
+    const citation = `${s.publisher}. "${s.title}." ${s.url} (VerifAI Trust Score: ${s.trust_score}/100)`;
+    navigator.clipboard?.writeText(citation).then(() => {
+      setCopiedCite(true);
+      window.setTimeout(() => setCopiedCite(false), 1800);
+    });
+  };
+
   return (
     <AnimatePresence>
       {sourceId && (
@@ -85,32 +97,32 @@ export const SourceDetailSheet: React.FC<SourceDetailSheetProps> = ({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 360, damping: 36 }}
-            className="relative z-10 w-full max-w-2xl h-full bg-surface-1 border-l border-hairline overflow-y-auto p-5 sm:p-7 flex flex-col gap-5"
+            className="relative z-10 w-full max-w-2xl h-full bg-surface-1 border-l border-hairline overflow-y-auto p-6 sm:p-8 flex flex-col gap-6"
           >
             <div className="flex items-center justify-between gap-3 pb-4 border-b border-hairline">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-muted">
+              <div className="flex items-center gap-2 text-sm font-semibold text-ink-secondary">
                 <ShieldCheck className="w-4 h-4 text-accent" />
-                <span>Source Provenance & Audit</span>
+                <span>Source Details & Provenance</span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close source details"
-                className="w-8 h-8 rounded-lg bg-surface-2 border border-hairline flex items-center justify-center text-ink-secondary hover:text-ink-primary"
+                className="w-9 h-9 rounded-lg bg-surface-2 border border-hairline flex items-center justify-center text-ink-secondary hover:text-ink-primary"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {loading && (
-              <div className="flex items-center justify-center py-20 gap-2 text-sm text-ink-secondary">
+              <div className="flex items-center justify-center py-20 gap-2.5 text-sm text-ink-secondary">
                 <Loader2 className="w-4 h-4 animate-spin text-accent" />
-                <span>Loading provenance telemetry…</span>
+                <span>Loading source details…</span>
               </div>
             )}
 
             {error && (
-              <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-4 text-xs text-amber-300">
+              <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-4 text-sm text-amber-300">
                 {error}
               </div>
             )}
@@ -120,10 +132,10 @@ export const SourceDetailSheet: React.FC<SourceDetailSheetProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="min-w-0">
                     <span className="font-mono text-xs text-accent">{detail.source.domain}</span>
-                    <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-ink-primary mt-1">
+                    <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-ink-primary mt-1 leading-snug">
                       {detail.source.title}
                     </h2>
-                    <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed mt-2">
+                    <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed mt-2.5">
                       {detail.source.description}
                     </p>
                   </div>
@@ -136,72 +148,80 @@ export const SourceDetailSheet: React.FC<SourceDetailSheetProps> = ({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <div className="rounded-xl bg-surface-2 border border-hairline p-3">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="rounded-xl bg-surface-2 border border-hairline p-3.5">
+                    <div className="text-xs font-medium text-ink-muted">
                       Jurisdiction
                     </div>
-                    <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-ink-primary">
-                      <Globe2 className="w-3.5 h-3.5 text-sky-400" />
+                    <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink-primary">
+                      <Globe2 className="w-4 h-4 text-sky-400" />
                       <span>{detail.source.country}</span>
                     </div>
                   </div>
-                  <div className="rounded-xl bg-surface-2 border border-hairline p-3">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
+                  <div className="rounded-xl bg-surface-2 border border-hairline p-3.5">
+                    <div className="text-xs font-medium text-ink-muted">
                       Institution Type
                     </div>
-                    <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-ink-primary">
-                      <Building2 className="w-3.5 h-3.5 text-accent" />
+                    <div className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-ink-primary">
+                      <Building2 className="w-4 h-4 text-accent" />
                       <span>{detail.source.type}</span>
                     </div>
                   </div>
-                  <div className="rounded-xl bg-surface-2 border border-hairline p-3">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-ink-muted">
-                      Verification Tier
+                  <div className="rounded-xl bg-surface-2 border border-hairline p-3.5">
+                    <div className="text-xs font-medium text-ink-muted">
+                      Verification Status
                     </div>
-                    <div className="mt-1 text-xs font-medium text-emerald-400">
+                    <div className="mt-1 text-sm font-semibold text-emerald-400">
                       {detail.source.verification_tier}
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-surface-2/50 border border-hairline p-4">
-                  <div className="text-xs font-semibold text-ink-primary mb-1">
-                    Official Publisher
+                <div className="rounded-xl bg-surface-2/50 border border-hairline p-4 space-y-3">
+                  <div>
+                    <div className="text-xs font-medium text-ink-muted">Official Publisher</div>
+                    <p className="text-sm font-medium text-ink-primary mt-0.5">{detail.source.publisher}</p>
                   </div>
-                  <p className="text-xs text-ink-secondary">{detail.source.publisher}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2.5">
                     <a
                       href={detail.source.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition-colors"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent hover:bg-accent-hover text-white text-sm font-semibold transition-colors"
                     >
-                      <span>Open Official Portal</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>Open Official Website</span>
+                      <ExternalLink className="w-4 h-4" />
                     </a>
                     <button
                       type="button"
                       onClick={() => onToggleSave(detail.source.id)}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border text-xs font-medium transition-colors ${
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border text-sm font-medium transition-colors ${
                         savedIds.has(detail.source.id)
                           ? "bg-accent-soft border-accent/40 text-accent"
                           : "bg-surface-1 border-hairline text-ink-secondary hover:text-ink-primary"
                       }`}
                     >
                       <Bookmark
-                        className={`w-3.5 h-3.5 ${
+                        className={`w-4 h-4 ${
                           savedIds.has(detail.source.id) ? "fill-current" : ""
                         }`}
                       />
                       <span>{savedIds.has(detail.source.id) ? "Saved" : "Save Source"}</span>
                     </button>
+                    <button
+                      type="button"
+                      onClick={handleCopyCitation}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-surface-1 border border-hairline text-sm font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+                    >
+                      {copiedCite ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      <span>{copiedCite ? "Citation copied" : "Copy citation"}</span>
+                    </button>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-display text-sm font-semibold text-ink-primary">
-                    Trust Layer Index Breakdown ({detail.source.trust_score}/100)
+                  <h3 className="font-display text-base font-bold text-ink-primary">
+                    Trust Score Breakdown ({detail.source.trust_score}/100)
                   </h3>
                   <TrustBreakdownPanel
                     profile={detail.source.trust_profile}
@@ -211,26 +231,26 @@ export const SourceDetailSheet: React.FC<SourceDetailSheetProps> = ({
 
                 {detail.related.length > 0 && (
                   <div>
-                    <h3 className="font-display text-sm font-semibold text-ink-primary mb-2.5">
+                    <h3 className="font-display text-base font-bold text-ink-primary mb-3">
                       Related Verified Portals
                     </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {detail.related.map((rel) => (
                         <button
                           key={rel.id}
                           type="button"
                           onClick={() => onSelectSource(rel.id)}
-                          className="text-left rounded-xl bg-surface-2/60 hover:bg-surface-2 border border-hairline hover:border-strong p-3 transition-colors"
+                          className="text-left rounded-xl bg-surface-2/60 hover:bg-surface-2 border border-hairline hover:border-strong p-3.5 transition-colors"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-semibold text-ink-primary truncate">
+                            <span className="text-sm font-semibold text-ink-primary truncate">
                               {rel.title}
                             </span>
-                            <span className="font-mono text-[11px] text-emerald-400">
+                            <span className="font-mono text-xs font-semibold text-emerald-400">
                               {rel.trust_score}
                             </span>
                           </div>
-                          <div className="text-[11px] text-ink-muted mt-1 truncate">
+                          <div className="text-xs text-ink-muted mt-1 truncate">
                             {rel.domain} · {rel.country}
                           </div>
                         </button>
@@ -239,22 +259,21 @@ export const SourceDetailSheet: React.FC<SourceDetailSheetProps> = ({
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-hairline">
-                  <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-accent mb-2">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>Next Research Steps</span>
+                <div className="pt-3 border-t border-hairline space-y-2">
+                  <div className="text-xs font-semibold text-ink-muted">
+                    Explore further
                   </div>
-                  <div className="flex flex-col gap-1.5">
+                  <div className="flex flex-col gap-2">
                     <button
                       type="button"
                       onClick={() => {
                         onRunSearch("", detail.source.category, "All");
                         onClose();
                       }}
-                      className="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-2 hover:bg-surface-3 border border-hairline text-xs text-ink-secondary hover:text-ink-primary transition-colors"
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-2 hover:bg-surface-3 border border-hairline text-sm text-ink-secondary hover:text-ink-primary transition-colors"
                     >
-                      <span>Explore all portals in {detail.source.category}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <span>Browse all portals in {detail.source.category}</span>
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                     <button
                       type="button"
@@ -262,10 +281,10 @@ export const SourceDetailSheet: React.FC<SourceDetailSheetProps> = ({
                         onRunSearch("", "All", detail.source.country);
                         onClose();
                       }}
-                      className="flex items-center justify-between px-3 py-2 rounded-lg bg-surface-2 hover:bg-surface-3 border border-hairline text-xs text-ink-secondary hover:text-ink-primary transition-colors"
+                      className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-surface-2 hover:bg-surface-3 border border-hairline text-sm text-ink-secondary hover:text-ink-primary transition-colors"
                     >
-                      <span>Browse verified portals in {detail.source.country}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <span>Browse all portals in {detail.source.country}</span>
+                      <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
                 </div>

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="csrf-token" content="{{ csrf_token }}">
-  <title>{{ "Create account" if mode == "register" else "Log in" }} — VerifAI</title>
-  <meta name="description" content="Access your VerifAI verified knowledge discovery workspace.">
+  <title>{{ "Create account" if mode == "register" else "Sign in" }} — VerifAI</title>
+  <meta name="description" content="Sign in to your VerifAI verified source workspace.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -15,50 +15,50 @@
   <div class="auth-shell">
     <section class="auth-brand-panel" aria-hidden="true">
       <div class="brand-row">
-        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg width="40" height="40" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="authGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#8E73FF"/>
-              <stop offset="55%" stop-color="#7C5CFF"/>
+              <stop offset="0%" stop-color="#8672FF"/>
+              <stop offset="55%" stop-color="#725BF7"/>
               <stop offset="100%" stop-color="#38BDF8"/>
             </linearGradient>
           </defs>
           <rect x="1" y="1" width="34" height="34" rx="10" fill="url(#authGrad)" fill-opacity="0.14" stroke="url(#authGrad)" stroke-width="1.5"/>
           <circle cx="18" cy="18" r="9.5" stroke="url(#authGrad)" stroke-width="1.75" stroke-dasharray="44 12" stroke-linecap="round"/>
-          <path d="M13.5 18.2L16.6 21.3L22.8 14.7" stroke="#F4F5F8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M13.5 18.2L16.6 21.3L22.8 14.7" stroke="#F3F4F8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div>
           <div class="brand-name">Verif<span>AI</span></div>
-          <div class="brand-sub">TRUTH ENGINE · V2</div>
+          <div class="brand-sub">Search · Verify · Discover</div>
         </div>
       </div>
 
       <div class="panel-hero">
-        <div class="panel-kicker">SEARCH · VERIFY · DISCOVER</div>
-        <h2>Verified sources.<br>Transparent trust.</h2>
-        <p>Move beyond SEO-driven links. Explore curated official portals ranked by domain provenance, cross-reference corroboration, and an auditable 0–100 Trust Layer Index.</p>
+        <div class="panel-kicker">Verified Source Workspace</div>
+        <h2>Find the primary source.<br>Verify the origin.</h2>
+        <p>Search curated government portals, institutional datasets, and international health authorities with transparent provenance scoring and direct citations.</p>
       </div>
 
       <div class="panel-pillars">
         <div class="pillar-item">
           <span class="pillar-code">01</span>
           <div>
-            <strong>Trust Layer Index</strong>
-            <small>Deterministic 0–100 provenance scoring</small>
+            <strong>0–100 Trust Score</strong>
+            <small>Auditable breakdown across domain authority and peer cross-references</small>
           </div>
         </div>
         <div class="pillar-item">
           <span class="pillar-code">02</span>
           <div>
-            <strong>Topic Classification</strong>
-            <small>Broad queries mapped into guided knowledge paths</small>
+            <strong>Guided Topic Paths</strong>
+            <small>Broad topics organized into clear medical, legal, and educational tracks</small>
           </div>
         </div>
         <div class="pillar-item">
           <span class="pillar-code">03</span>
           <div>
-            <strong>Personal Research Vault</strong>
-            <small>Saved institutional sources and query history</small>
+            <strong>Saved Research Vault</strong>
+            <small>Keep verified portals and recent queries synced to your account</small>
           </div>
         </div>
       </div>
@@ -66,17 +66,17 @@
 
     <main class="auth-card">
       <a class="mobile-brand" href="{{ url_for('login') }}">
-        <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="1" y="1" width="34" height="34" rx="10" fill="#7C5CFF" fill-opacity="0.16" stroke="#7C5CFF" stroke-width="1.5"/>
-          <circle cx="18" cy="18" r="9.5" stroke="#8E73FF" stroke-width="1.75" stroke-dasharray="44 12" stroke-linecap="round"/>
-          <path d="M13.5 18.2L16.6 21.3L22.8 14.7" stroke="#F4F5F8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="34" height="34" rx="10" fill="#725BF7" fill-opacity="0.16" stroke="#725BF7" stroke-width="1.5"/>
+          <circle cx="18" cy="18" r="9.5" stroke="#8672FF" stroke-width="1.75" stroke-dasharray="44 12" stroke-linecap="round"/>
+          <path d="M13.5 18.2L16.6 21.3L22.8 14.7" stroke="#F3F4F8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span>Verif<em>AI</em></span>
       </a>
 
-      <div class="auth-eyebrow">{{ "NEW WORKSPACE" if mode == "register" else "WORKSPACE ACCESS" }}</div>
+      <div class="auth-eyebrow">{{ "New Account" if mode == "register" else "Sign In" }}</div>
       <h1>{{ "Create your account" if mode == "register" else "Welcome back" }}</h1>
-      <p class="auth-copy">{{ "Save verified sources and track your research history." if mode == "register" else "Sign in to open your VerifAI knowledge workspace." }}</p>
+      <p class="auth-copy">{{ "Save verified sources and manage your research history." if mode == "register" else "Sign in to open your VerifAI research workspace." }}</p>
 
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
@@ -95,10 +95,13 @@
         <label for="email">Email Address</label>
         <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@institution.edu" required value="{{ request.form.get('email', '') }}">
         <label for="password">Password</label>
-        <input id="password" name="password" type="password" minlength="8" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" placeholder="••••••••" required>
-        {% if mode == "register" %}<small class="auth-hint">Minimum 8 characters. Stored with cryptographic password hashing.</small>{% endif %}
+        <div class="password-wrap">
+          <input id="password" name="password" type="password" minlength="8" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" placeholder="Enter at least 8 characters" required>
+          <button type="button" id="togglePwd" class="pwd-toggle" aria-label="Show password">Show</button>
+        </div>
+        {% if mode == "register" %}<small class="auth-hint">Minimum 8 characters. Protected with salted password hashing.</small>{% endif %}
         <button class="auth-submit" type="submit">
-          <span>{{ "Create workspace account" if mode == "register" else "Enter VerifAI workspace" }}</span>
+          <span>{{ "Create account" if mode == "register" else "Sign in to workspace" }}</span>
           <span class="arrow">→</span>
         </button>
       </form>
@@ -110,8 +113,22 @@
           New to VerifAI? <a href="{{ url_for('register') }}">Create an account</a>
         {% endif %}
       </p>
-      <p class="auth-privacy">Passwords are salted and hashed with Werkzeug PBKDF2. Saved portals and search history remain isolated to your account.</p>
+      <p class="auth-privacy">Passwords are stored as secure salted hashes. Saved sources and recent searches remain isolated to your account.</p>
     </main>
   </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("togglePwd");
+      var input = document.getElementById("password");
+      if (!btn || !input) return;
+      btn.addEventListener("click", function () {
+        var isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.textContent = isHidden ? "Hide" : "Show";
+        btn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      });
+    })();
+  </script>
 </body>
 </html>

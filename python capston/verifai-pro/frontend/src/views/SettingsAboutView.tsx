@@ -5,7 +5,7 @@ import {
   Sun,
   ShieldCheck,
   Info,
-  Sparkles,
+  MessageSquareText,
   Compass,
   Layers,
   AlertTriangle,
@@ -29,64 +29,62 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onThemeChange,
 }) => {
   return (
-    <div className="space-y-6 pb-12 max-w-3xl">
-      <header className="pt-2">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-accent mb-2">
-          <User className="w-3.5 h-3.5" />
-          <span>Workspace Preferences</span>
+    <div className="space-y-6 pb-14 max-w-3xl">
+      <header className="pt-3">
+        <div className="inline-flex items-center gap-2 text-xs font-semibold text-accent mb-2">
+          <User className="w-4 h-4" />
+          <span>Account & Display</span>
         </div>
-        <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink-primary">
+        <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary">
           Profile & Settings
         </h1>
       </header>
 
-      {/* Account Profile */}
-      <section className="rounded-2xl bg-surface-1 border border-hairline p-5 space-y-4">
+      <section className="rounded-2xl bg-surface-1 border border-hairline p-6 space-y-4">
         <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-full bg-accent-soft border border-accent/30 flex items-center justify-center font-display font-bold text-sm text-accent">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-full bg-accent-soft border border-accent/30 flex items-center justify-center font-display font-bold text-base text-accent">
               {user.name.slice(0, 2).toUpperCase()}
             </div>
             <div>
-              <div className="text-sm font-bold text-ink-primary">{user.name}</div>
-              <div className="text-xs font-mono text-ink-muted">{user.email}</div>
+              <div className="text-base font-bold text-ink-primary">{user.name}</div>
+              <div className="text-sm font-mono text-ink-muted">{user.email}</div>
             </div>
           </div>
-          <div className="text-right text-xs text-ink-muted font-mono">
+          <div className="text-right text-sm text-ink-muted font-mono">
             <div>{savedCount} saved</div>
             <div>{historyCount} searches</div>
           </div>
         </div>
-        <p className="text-xs text-ink-muted pt-3 border-t border-hairline">
-          Your saved portals and latest 12 searches are stored securely in your VerifAI SQLite workspace account.
+        <p className="text-sm text-ink-muted pt-3.5 border-t border-hairline">
+          Your saved portals and latest 12 searches are stored in your VerifAI workspace account.
         </p>
       </section>
 
-      {/* Reading & Theme Mode */}
-      <section className="rounded-2xl bg-surface-1 border border-hairline p-5 space-y-3">
+      <section className="rounded-2xl bg-surface-1 border border-hairline p-6 space-y-4">
         <div>
-          <h2 className="font-display text-base font-bold text-ink-primary">
+          <h2 className="font-display text-lg font-bold text-ink-primary">
             Interface Appearance
           </h2>
-          <p className="text-xs text-ink-secondary">
-            Switch between Obsidian Midnight for low-glare research and Editorial Alabaster for daytime reading.
+          <p className="text-sm text-ink-secondary mt-0.5">
+            Switch between Dark Mode for low-glare research and Light Mode for daytime reading.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
           <button
             type="button"
             onClick={() => onThemeChange("dark")}
             className={`text-left rounded-xl p-4 border transition-all flex items-start gap-3 ${
               theme === "dark"
-                ? "bg-accent-soft border-accent/50"
+                ? "bg-accent-soft border-accent/55"
                 : "bg-surface-2/60 border-hairline hover:border-strong"
             }`}
           >
-            <Moon className="w-4 h-4 text-accent mt-0.5 shrink-0" />
+            <Moon className="w-5 h-5 text-accent mt-0.5 shrink-0" />
             <div>
-              <div className="text-xs font-bold text-ink-primary">Obsidian Midnight (Dark)</div>
-              <div className="text-[11px] text-ink-muted mt-0.5">
-                Deep ink canvas with high-contrast violet & cyan telemetry.
+              <div className="text-sm font-bold text-ink-primary">Dark Workspace</div>
+              <div className="text-xs text-ink-muted mt-1 leading-relaxed">
+                Deep ink canvas with high-contrast text and restrained accent highlights.
               </div>
             </div>
           </button>
@@ -95,15 +93,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             onClick={() => onThemeChange("light")}
             className={`text-left rounded-xl p-4 border transition-all flex items-start gap-3 ${
               theme === "light"
-                ? "bg-accent-soft border-accent/50"
+                ? "bg-accent-soft border-accent/55"
                 : "bg-surface-2/60 border-hairline hover:border-strong"
             }`}
           >
-            <Sun className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
+            <Sun className="w-5 h-5 text-amber-400 mt-0.5 shrink-0" />
             <div>
-              <div className="text-xs font-bold text-ink-primary">Alabaster Editorial (Light)</div>
-              <div className="text-[11px] text-ink-muted mt-0.5">
-                Crisp paper-white reading workspace for long-form verification.
+              <div className="text-sm font-bold text-ink-primary">Light Reading Mode</div>
+              <div className="text-xs text-ink-muted mt-1 leading-relaxed">
+                Crisp paper-white reading surfaces optimized for long-form verification.
               </div>
             </div>
           </button>
@@ -115,68 +113,68 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
 export const AboutView: React.FC<{ stats: DirectoryStats }> = ({ stats }) => {
   return (
-    <div className="space-y-6 pb-12 max-w-4xl">
-      <header className="pt-2 flex items-start gap-4">
-        <BrandMark size={44} className="text-ink-primary shrink-0" />
+    <div className="space-y-7 pb-14 max-w-4xl">
+      <header className="pt-3 flex items-start gap-4">
+        <BrandMark size={48} className="text-ink-primary shrink-0" />
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-widest text-accent">
-            <Info className="w-3.5 h-3.5" />
-            <span>The True Knowledge Engine</span>
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-accent">
+            <Info className="w-4 h-4" />
+            <span>About VerifAI</span>
           </div>
-          <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-ink-primary mt-1">
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink-primary mt-1">
             VerifAI — Search. Verify. Discover.
           </h1>
-          <p className="text-xs sm:text-sm text-ink-secondary mt-1.5 max-w-2xl leading-relaxed">
-            Originally conceived under Project Black Hole, VerifAI is built to replace SEO-driven blue links with verified source provenance, transparent 0–100 trust scoring, and structured knowledge discovery.
+          <p className="text-sm sm:text-base text-ink-secondary mt-2 max-w-2xl leading-relaxed">
+            Built to replace SEO-driven links with verified source provenance, transparent 0–100 trust scoring, and structured knowledge discovery.
           </p>
         </div>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-        <div className="rounded-xl bg-surface-1 border border-hairline p-4 space-y-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded-2xl bg-surface-1 border border-hairline p-5 space-y-2.5">
           <ShieldCheck className="w-5 h-5 text-emerald-400" />
-          <h2 className="font-display text-sm font-bold text-ink-primary">
-            Truth Layer Index
+          <h2 className="font-display text-base font-bold text-ink-primary">
+            Trust Score Index
           </h2>
-          <p className="text-xs text-ink-secondary leading-relaxed">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             Scores every indexed portal across Domain Reputation, Provenance Metadata, Peer Cross-Reference, and Human Curation.
           </p>
         </div>
-        <div className="rounded-xl bg-surface-1 border border-hairline p-4 space-y-2">
+        <div className="rounded-2xl bg-surface-1 border border-hairline p-5 space-y-2.5">
           <Compass className="w-5 h-5 text-accent" />
-          <h2 className="font-display text-sm font-bold text-ink-primary">
+          <h2 className="font-display text-base font-bold text-ink-primary">
             Guided Discovery
           </h2>
-          <p className="text-xs text-ink-secondary leading-relaxed">
-            Classifies broad queries like “Doctor” into focused knowledge paths and organizes portals into structured research journeys.
+          <p className="text-sm text-ink-secondary leading-relaxed">
+            Classifies broad queries like “Doctor” into focused knowledge paths and organizes portals into multi-step research journeys.
           </p>
         </div>
-        <div className="rounded-xl bg-surface-1 border border-hairline p-4 space-y-2">
-          <Sparkles className="w-5 h-5 text-sky-400" />
-          <h2 className="font-display text-sm font-bold text-ink-primary">
-            Prompt Intelligence
+        <div className="rounded-2xl bg-surface-1 border border-hairline p-5 space-y-2.5">
+          <MessageSquareText className="w-5 h-5 text-sky-400" />
+          <h2 className="font-display text-base font-bold text-ink-primary">
+            Research Assistant
           </h2>
-          <p className="text-xs text-ink-secondary leading-relaxed">
+          <p className="text-sm text-ink-secondary leading-relaxed">
             Helps students, researchers, and professionals refine broad questions into multi-source, jurisdiction-scoped queries.
           </p>
         </div>
       </div>
 
-      <section className="rounded-2xl bg-surface-1 border border-hairline p-5 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-muted">
+      <section className="rounded-2xl bg-surface-1 border border-hairline p-6 space-y-3.5">
+        <div className="flex items-center gap-2 text-sm font-bold text-ink-primary">
           <Layers className="w-4 h-4 text-accent" />
           <span>Current Index Scope</span>
         </div>
-        <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-          This workspace connects directly to the VerifAI curated Flask + SQLite engine indexing{" "}
+        <p className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
+          This workspace connects directly to the VerifAI Flask + SQLite engine indexing{" "}
           <strong className="text-ink-primary">{stats.sources} official portals</strong> across{" "}
           <strong className="text-ink-primary">{stats.countries} jurisdictions</strong> and{" "}
-          <strong className="text-ink-primary">{stats.categories} knowledge categories</strong>.
+          <strong className="text-ink-primary">{stats.categories} categories</strong>.
         </p>
-        <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3.5 flex items-start gap-2.5 text-xs text-ink-secondary">
-          <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-4 flex items-start gap-3 text-sm text-ink-secondary">
+          <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
           <span>
-            <strong className="text-ink-primary">Important Scope Note:</strong> VerifAI searches its curated directory of official portal homepages rather than crawling every page on the open web. Always inspect the destination domain before acting on sensitive regulatory or medical information.
+            <strong className="text-ink-primary">Directory Scope:</strong> VerifAI searches its curated directory of official portal homepages rather than crawling every page on the open web. Always inspect the destination domain before acting on sensitive regulatory or medical information.
           </span>
         </div>
       </section>
